@@ -1,0 +1,9 @@
+{
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/s/:path*", "destination": "/" },
+    { "source": "/themes/:path*", "destination": "/" }
+  ]
+}

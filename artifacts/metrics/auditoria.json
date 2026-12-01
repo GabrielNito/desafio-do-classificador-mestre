@@ -1,0 +1,73 @@
+{
+  "rows": 7043,
+  "columns": 21,
+  "missing_customer_ids": 0,
+  "duplicate_customer_ids_beyond_first": 0,
+  "exact_duplicate_rows_beyond_first": 0,
+  "duplicate_feature_rows_beyond_first": 40,
+  "whitespace_total_charges": 11,
+  "missing_total_charges": 11,
+  "missing_total_at_zero_tenure": 11,
+  "missing_total_at_other_tenure": 0,
+  "zero_tenure": 11,
+  "invalid_categories": {
+    "gender": 0,
+    "SeniorCitizen": 0,
+    "Partner": 0,
+    "Dependents": 0,
+    "PhoneService": 0,
+    "PaperlessBilling": 0,
+    "MultipleLines": 0,
+    "InternetService": 0,
+    "OnlineSecurity": 0,
+    "OnlineBackup": 0,
+    "DeviceProtection": 0,
+    "TechSupport": 0,
+    "StreamingTV": 0,
+    "StreamingMovies": 0,
+    "Contract": 0,
+    "PaymentMethod": 0,
+    "Churn": 0
+  },
+  "invalid_numeric_tokens": {
+    "tenure": 0,
+    "MonthlyCharges": 0,
+    "TotalCharges": 0
+  },
+  "integrity_rules": {
+    "tenure_negative_or_fractional": 0,
+    "negative_charges": 0,
+    "non_finite_numeric": 0,
+    "inconsistent_phone_multiple_lines": 0,
+    "inconsistent_internet_addons": {
+      "OnlineSecurity": 0,
+      "OnlineBackup": 0,
+      "DeviceProtection": 0,
+      "TechSupport": 0,
+      "StreamingTV": 0,
+      "StreamingMovies": 0
+    }
+  },
+  "splits": {
+    "base": {
+      "n": 7043,
+      "no": 5174,
+      "yes": 1869,
+      "rate": 0.2653698707936959
+    },
+    "train": {
+      "n": 4930,
+      "no": 3622,
+      "yes": 1308,
+      "rate": 0.2653144016227181
+    },
+    "test": {
+      "n": 2113,
+      "no": 1552,
+      "yes": 561,
+      "rate": 0.26549929010885
+    }
+  },
+  "iqr_training_unique_rows": 0,
+  "original_share_of_churn_up_to_12_months": 0.5548421615837347
+}

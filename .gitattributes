@@ -1,0 +1,2 @@
+# O checksum do CSV oficial depende da preservação exata dos bytes.
+data/telco_customer_churn.csv -text

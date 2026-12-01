@@ -1,0 +1,33 @@
+{
+  "dummy": {
+    "strategy": "most_frequent"
+  },
+  "knn": {
+    "n_neighbors": 31,
+    "weights": "uniform"
+  },
+  "logistica": {
+    "C": 0.1,
+    "class_weight": "balanced"
+  },
+  "arvore": {
+    "class_weight": "balanced",
+    "max_depth": 5,
+    "min_samples_leaf": 1
+  },
+  "random_forest": {
+    "class_weight": "balanced",
+    "max_depth": null,
+    "min_samples_leaf": 5,
+    "n_estimators": 100
+  },
+  "svm": {
+    "C": 0.1,
+    "class_weight": "balanced",
+    "gamma": "scale",
+    "kernel": "rbf"
+  },
+  "naive_bayes": {
+    "var_smoothing": 1e-12
+  }
+}

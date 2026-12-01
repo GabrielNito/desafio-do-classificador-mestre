@@ -1,0 +1,8 @@
+model,label,tn,fp,fn,tp
+dummy,Baseline majoritário,1552,0,561,0
+knn,KNN,1339,213,232,329
+logistica,Regressão Logística,1129,423,114,447
+arvore,Árvore de Decisão,1055,497,114,447
+random_forest,Random Forest,1171,381,127,434
+svm,SVM,1092,460,109,452
+naive_bayes,Gaussian Naive Bayes,974,578,89,472

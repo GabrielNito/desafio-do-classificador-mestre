@@ -1,0 +1,4 @@
+feature,non_null,q1,q3,iqr,lower,upper,below,above,candidates,churn_among_candidates,observed_min,observed_max
+tenure,4930,9.0,56.0,47.0,-61.5,126.5,0,0,0,0,0.0,72.0
+MonthlyCharges,4930,35.5,90.05,54.55,-46.32499999999999,171.875,0,0,0,0,18.4,118.75
+TotalCharges,4923,399.8,3860.3,3460.5,-4790.95,9051.05,0,0,0,0,18.85,8684.8

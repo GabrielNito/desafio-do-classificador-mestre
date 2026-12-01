@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+.streamlit/secrets.toml
+.env
+.env.*
+node_modules/
+.open-slide/
+.vercel/
+*.tmp
+*.log

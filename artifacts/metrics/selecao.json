@@ -1,0 +1,14 @@
+{
+  "selected_model": "random_forest",
+  "label": "Random Forest",
+  "metric": "mean_cv_f1_positive",
+  "cv_f1_mean": 0.6339187193025037,
+  "cv_f1_std": 0.02029688108091031,
+  "parameters": {
+    "class_weight": "balanced",
+    "max_depth": null,
+    "min_samples_leaf": 5,
+    "n_estimators": 100
+  },
+  "tie_break": "primeiro candidato/algoritmo na ordem declarada pelo GridSearchCV e por candidates()"
+}

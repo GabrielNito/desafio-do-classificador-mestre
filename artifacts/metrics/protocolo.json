@@ -1,0 +1,84 @@
+{
+  "dataset": {
+    "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/d5371f5d83a446ad5673cbcca3b814b926491f8a/data/Telco-Customer-Churn.csv",
+    "commit": "d5371f5d83a446ad5673cbcca3b814b926491f8a",
+    "git_blob_sha1": "3de7a612d1609f25f21a455bda77948729369002",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+  },
+  "target": {
+    "name": "Churn",
+    "labels": {
+      "No": 0,
+      "Yes": 1
+    }
+  },
+  "features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "PaperlessBilling",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaymentMethod"
+  ],
+  "split": {
+    "test_size": 0.3,
+    "train_size": 0.7,
+    "stratify": true,
+    "seed": 42
+  },
+  "cross_validation": {
+    "name": "StratifiedKFold",
+    "splits": 5,
+    "shuffle": true,
+    "seed": 42,
+    "search": "GridSearchCV",
+    "selection_metric": "f1",
+    "n_jobs": 4,
+    "parallel_backend": "threading",
+    "inner_thread_limit": 1
+  },
+  "software": {
+    "python": "3.14.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.7.0",
+      "matplotlib": "3.11.2",
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.17.2",
+      "ipykernel": "7.4.0",
+      "jupyterlab": "4.6.4",
+      "tabulate": "0.10.0"
+    }
+  },
+  "timing": {
+    "unit": "seconds",
+    "validation": "CV incluindo pré-processamento e sem refit",
+    "search": "Tempo da CV da busca, igual a zero para o baseline fixo",
+    "fit": "Um ajuste completo no treino, após a busca",
+    "predict": "Mediana de cinco chamadas de predict sobre todo o teste, incluindo pré-processamento"
+  },
+  "scores": {
+    "svm": "Margem de decisão orientada à classe positiva",
+    "other_models": "predict_proba nativo, não calibrado para uso operacional",
+    "labels": "predict nativo de cada estimador, sem ajuste de limiar no teste"
+  }
+}
