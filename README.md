@@ -11,7 +11,7 @@ Este projeto compara seis classificadores e um baseline para identificar cancela
 
 | Entregável | Acesso |
 | --- | --- |
-| Apresentação | [Abrir a apresentação online](https://apresentacao-ml2.vercel.app/s/telco-churn) · [PDF da apresentação](presentation/apresentacao.pdf) · [Código e instruções do OpenSlide](presentation/README.md) |
+| Apresentação · 15 slides | [Abrir a apresentação online](https://apresentacao-ml2.vercel.app/s/telco-churn) · [PDF da apresentação](presentation/apresentacao.pdf) · [Código e instruções do OpenSlide](presentation/README.md) |
 | Relatório e estudo | [Relatório acadêmico em PDF](reports/relatorio_final.pdf) · [Guia de estudos em PDF](docs/guia-de-estudos.pdf) |
 | Revisão para a banca | [Resumo rápido](docs/resumo-rapido.md) · [Simulado de arguição](docs/simulado-arguicao.md) · [Roteiro](docs/roteiro-apresentacao.md) |
 | Notebook e dashboard | [Notebook executado](notebooks/telco_customer_churn.ipynb) · [Como executar o dashboard localmente](#dashboard-local) |

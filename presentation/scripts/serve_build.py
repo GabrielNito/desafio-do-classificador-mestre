@@ -1,4 +1,4 @@
-"""Serve o build do OpenSlide localmente, incluindo os atalhos do índice."""
+"""Serve o build do OpenSlide localmente, incluindo os atalhos por ato."""
 
 import argparse
 from functools import partial
@@ -14,6 +14,8 @@ class SlideHandler(SimpleHTTPRequestHandler):
         route = urlsplit(self.path).path
         if route.startswith(("/s/", "/themes/")):
             self.path = "/index.html"
+        elif route in {"/__comments", "/__design"}:
+            self.path = f"/openslide-readonly/{route[3:]}.json"
         return super().send_head()
 
 

@@ -10,15 +10,13 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd
 
-from src.retention import (
-    ARTIFACTS, DEMO_PROFILES, break_even, load_pipeline, predict_profile, read_info, read_metric,
-)
+from src.retention import ARTIFACTS, DEMO_PROFILES, break_even, load_pipeline, predict_profile, read_info, read_metric
 
-FIGURES = (
-    "eda_cobrancas", "eda_correlacoes", "eda_boxplots", "validacao_knn_svm",
-    "matrizes_seis_modelos", "avaliacao_roc_pr", "avaliacao_treino_cv_teste", "avaliacao_importancia",
+HEATMAP_FEATURES = (
+    "Churn", "Contract | Month-to-month", "tenure", "OnlineSecurity | No",
+    "TechSupport | No", "PaymentMethod | Electronic check", "InternetService | Fiber optic",
 )
-DECK = ROOT / "presentation" / "slides" / "telco-churn"
+EVIDENCE = ROOT / "presentation" / "slides" / "telco-churn" / "evidence.json"
 
 
 def sync(check):
@@ -28,6 +26,8 @@ def sync(check):
     audits = read_info("auditoria")
     rates = read_metric("eda_taxas_treino")
     segments = read_metric("erros_por_segmento")
+    pearson = pd.read_csv(ARTIFACTS / "metrics" / "eda_pearson_treino.csv", index_col=0)
+    focused = pearson.loc[list(HEATMAP_FEATURES), list(HEATMAP_FEATURES)]
     evidence = {
         "metrics": metrics.to_dict("records"),
         "audit": audits,
@@ -36,22 +36,20 @@ def sync(check):
         "segments": segments.astype(object).where(pd.notna(segments), None).to_dict("records"),
         "parameters": read_info("melhores_parametros"),
         "kernels": read_metric("cv_svm_kernels").to_dict("records"),
+        "pearson": {"features": list(HEATMAP_FEATURES), "values": focused.to_numpy().tolist()},
+        "importance": read_metric("importancia_permutacao").head(3).to_dict("records"),
+        "iqr": read_metric("eda_iqr_treino").to_dict("records"),
         "threshold": break_even(metrics),
         "demo": [{"label": name, **predict_profile(pipe, profile)} for name, profile in DEMO_PROFILES.items()],
     }
     payload = json.dumps(evidence, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-    final = {"evidence.json": payload.encode("utf-8")}
-    for figure in FIGURES:
-        final[f"figures/{figure}.svg"] = (ARTIFACTS / "figures" / f"{figure}.svg").read_bytes()
-    for filename, content in final.items():
-        output = DECK / filename
-        if check:
-            if output.read_bytes() != content:
-                raise SystemExit(f"Evidência divergente: {filename}")
-        else:
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_bytes(content)
-    print(f"{len(final)} arquivos de evidência conferidos.")
+    encoded = payload.encode("utf-8")
+    if check:
+        if EVIDENCE.read_bytes() != encoded:
+            raise SystemExit("Evidência divergente: evidence.json")
+    else:
+        EVIDENCE.write_bytes(encoded)
+    print("Evidências do deck conferidas contra as fontes científicas.")
 
 
 if __name__ == "__main__":

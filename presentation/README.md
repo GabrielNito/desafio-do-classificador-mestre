@@ -1,6 +1,6 @@
 # O Desafio do Classificador Mestre
 
-Apresentação OpenSlide em 16:9, com 42 slides. A narrativa principal tem 21 páginas em cinco atos. O índice dá acesso a 20 páginas técnicas. Todos os slides têm speaker notes nativas com objetivo, fala, leitura técnica, fonte, pergunta, cuidado e conexões. O deck tem identidade visual própria e usa a convenção `slides/<id>/index.tsx`, a configuração Vercel e a validação por evidência como referência da P1. [Infraestrutura de referência](https://github.com/GabrielNito/desafio-do-oraculo-preditivo/tree/master/presentation)
+**Antes que o cliente vá embora.** Apresentação OpenSlide em 16:9, com 15 slides nos cinco atos. Os detalhes da arguição ficam nas notas nativas de cada slide, com fala inicial, aprofundamento, pergunta, fonte e conexão. O roteiro relaciona as perguntas aos slides. A versão extensa fica preservada no histórico do Git. [Apresentação online](https://apresentacao-ml2.vercel.app/s/telco-churn) · [Roteiro](../docs/roteiro-apresentacao.md)
 
 ## Uso e navegação
 
@@ -10,7 +10,7 @@ No ZIP completo da P2, o build está em `dist/`. Na raiz do projeto, basta ter P
 py presentation/scripts/serve_build.py
 ~~~
 
-Abra [o deck local](http://127.0.0.1:4173/s/telco-churn). Use as setas e o link **Índice da arguição** no rodapé. O modo *Present* do OpenSlide tem acesso à visualização do apresentador e às notas. O slide da demonstração registra as duas saídas de referência mesmo sem o dashboard. A versão estática preserva os atalhos relativos e os marcadores. [PDF da apresentação](apresentacao.pdf)
+Abra [o deck local](http://127.0.0.1:4173/s/telco-churn). Use as setas ou os cinco links de atos no rodapé. No modo de apresentação, pressione **P** para abrir as notas nativas. Os dois perfis do slide 14 permitem a demonstração mesmo sem o dashboard. O PDF inclui os atalhos por ato e marcadores de página. [PDF da apresentação](apresentacao.pdf)
 
 Para editar ou reconstruir, use Node.js 22 ou posterior. O build foi validado com Node 24.22.0, npm 11.19.1 e OpenSlide 1.17.1.
 
@@ -20,10 +20,9 @@ npm ci
 npm run dev
 npm run check
 npm run build
-npm run preview -- --host 127.0.0.1 --port 4173
 ~~~
 
-Com o preview ativo, execute na raiz do repositório os comandos abaixo. O primeiro confere os gráficos, os números e as inferências de demonstração contra os artefatos científicos. O segundo verifica as rotas, renderiza todas as páginas e regenera o PDF. Em Windows com Chrome instalado, passe `--browser-channel chrome` para usar o navegador existente. A alternativa padrão usa Chromium do Playwright.
+Com `python presentation/scripts/serve_build.py` ativo na raiz, use os comandos abaixo para verificar as evidências, renderizar os slides e regenerar o PDF. Em Windows com Chrome instalado, passe `--browser-channel chrome` para usar o navegador existente. A alternativa padrão usa Chromium do Playwright.
 
 ~~~powershell
 python presentation/scripts/sync_evidence.py --check
@@ -32,7 +31,7 @@ python -m playwright install chromium
 python presentation/scripts/verify_deck.py --render-dir work/slide-check --export presentation/apresentacao.pdf
 ~~~
 
-A fonte fica em `slides/telco-churn/`. Evidências numéricas são sincronizadas para `evidence.json` e oito arquivos SVG selecionados reproduzem as figuras científicas. Execute `python presentation/scripts/sync_evidence.py` para atualizar essas cópias a partir dos resultados locais. A sincronização executa apenas duas inferências em pipelines existentes.
+A fonte fica em `slides/telco-churn/`. O heatmap focado, a tabela de métricas e as matrizes leem `evidence.json`. O heatmap completo permanece nos artefatos e no notebook. Execute `python presentation/scripts/sync_evidence.py` para atualizar as evidências a partir dos resultados locais. A sincronização executa duas inferências em pipelines existentes. [Heatmap completo](../artifacts/figures/eda_correlacoes.svg)
 
 ## Vercel
 

@@ -1,6 +1,6 @@
 import type { DesignSystem, Page, SlideMeta } from '@open-slide/core';
 import { Link } from 'react-router-dom';
-import { content, deckPage, jumps, type Slide } from './content';
+import { actLinks, content, deckPage, type Slide } from './content';
 import './deck.css';
 
 export const design: DesignSystem = {
@@ -8,32 +8,33 @@ export const design: DesignSystem = {
   fonts: { display: 'Arial, Helvetica, sans-serif', body: 'Arial, Helvetica, sans-serif' },
   typeScale: { hero: 111, body: 32 }, radius: 0,
 };
-export const meta: SlideMeta = { title: 'O Desafio do Classificador Mestre', theme: 'classificador-mestre' };
+export const meta: SlideMeta = { title: 'Antes que o cliente vá embora.', theme: 'classificador-mestre' };
 
-const headings = ['Objetivo', 'Fala sugerida', 'Leitura técnica', 'Fonte', 'Pergunta', 'Cuidado', 'Conexões'];
-export const notes = content.map(slide => slide.notes.map((line,i)=>headings[i] + ' — ' + line).join('\n\n'));
+const headings = ['Fala inicial', 'Aprofundamento', 'Pergunta da banca', 'Fonte', 'Conexão'];
+export const notes = content.map(slide => slide.notes.map((line, i) => headings[i] + ' — ' + line).join('\n\n'));
 const href = (id: string) => '/s/telco-churn?p=' + deckPage(id);
 
 function SlidePage({ slide, index }: { slide: Slide; index: number }) {
   const cover = slide.id === 'capa';
-  return <section data-slide={slide.id} className={'cm-page' + (slide.dark ? ' dark' : '') + (slide.long ? ' cm-title-long' : '')}>
+  return <section data-slide={slide.id} className={'cm-page' + (slide.dark ? ' dark' : '') + (cover ? ' cover' : '')}>
     {cover ? <div className="cm-hero">
-      <div className="cm-eyebrow">Fatec / Aprendizagem de Máquina / Grupo 01</div>
-      <h1>{slide.title}</h1><p className="subtitle">{slide.intro}</p>
-      <p className="credits">Apolo, Nicolas, Caio, Gabriel e Jonatas<br/><em>04 de dezembro de 2026</em></p>
+      <p className="cm-eyebrow">Fatec / Aprendizagem de Máquina / Grupo 01</p>
+      <p className="cm-academic">O Desafio do Classificador Mestre</p>
+      <h1>{slide.title}</h1>
+      <p className="cm-question">{slide.intro}</p>
+      <p className="cm-credits">Apolo, Nicolas, Caio, Gabriel e Jonatas<br/><em>04 de dezembro de 2026</em></p>
     </div> : <>
-      <header><p className="cm-eyebrow">{slide.section}</p><h1>{slide.title}</h1>
-        {slide.intro && <p className="cm-intro">{slide.intro}</p>}
+      <header><p className="cm-eyebrow">{actLinks[slide.act - 1].section}</p><h1>{slide.title}</h1>
+        <p className="cm-intro">{slide.intro}</p>
       </header>
-      <main className="cm-body">{slide.id === 'indice' ?
-        <div className="cm-jump-grid">{jumps.map(([id,label])=><Link key={id} to={href(id)}>{label}</Link>)}</div> : slide.body}
-      </main>
+      <div className="cm-body">{slide.body}</div>
     </>}
-    <footer className="cm-foot"><span>Classificador Mestre / Telco Customer Churn</span>
-      <nav aria-label="Navegação entre os tópicos">
-        <Link to={href(slide.id === 'indice' ? 'capa' : 'indice')}>{slide.id === 'indice' ? 'Capa' : 'Índice da arguição'}</Link>
-        {index > 0 && <span>{index+1} / {content.length}</span>}
+    <footer className="cm-foot">
+      <nav aria-label="Atos da apresentação">
+        {actLinks.map(({ id, label, act }) => <Link key={id} to={href(id)}
+          data-active={slide.act === act ? 'true' : undefined}>{label}</Link>)}
       </nav>
+      <span>{index + 1} / {content.length}</span>
     </footer>
   </section>;
 }

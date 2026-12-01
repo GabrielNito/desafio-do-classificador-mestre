@@ -10,8 +10,8 @@ Marfim para o fundo, verde-petróleo para permanência e texto, terracota para c
 
 ## Tipografia e layout
 
-Arial, composição 16:9 com margens fixas. Capa e veredito escuros. Os demais slides apresentam uma afirmação e a evidência que a sustenta. As notas registram denominadores, fontes e conexões. O índice dá acesso aos atos e ao apêndice.
+Arial, composição 16:9 com margens fixas. Capa e veredito escuros. Os demais slides apresentam uma afirmação e a evidência que a sustenta. As notas registram denominadores, fontes e conexões.
 
 ## Movimento
 
-Navegação por teclado do OpenSlide e por links de retorno. Conteúdo exibido de uma vez para facilitar a arguição.
+Navegação por teclado do OpenSlide e pelos cinco atos no rodapé. Conteúdo exibido de uma vez para facilitar a arguição.
