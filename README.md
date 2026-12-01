@@ -11,7 +11,7 @@ Este projeto compara seis classificadores e um baseline para identificar cancela
 
 | Entregável | Acesso |
 | --- | --- |
-| Apresentação | [PDF da apresentação](presentation/apresentacao.pdf) · [Código e instruções do OpenSlide](presentation/README.md) |
+| Apresentação | [Abrir a apresentação online](https://apresentacao-ml2.vercel.app/s/telco-churn) · [PDF da apresentação](presentation/apresentacao.pdf) · [Código e instruções do OpenSlide](presentation/README.md) |
 | Relatório e estudo | [Relatório acadêmico em PDF](reports/relatorio_final.pdf) · [Guia de estudos em PDF](docs/guia-de-estudos.pdf) |
 | Revisão para a banca | [Resumo rápido](docs/resumo-rapido.md) · [Simulado de arguição](docs/simulado-arguicao.md) · [Roteiro](docs/roteiro-apresentacao.md) |
 | Notebook e dashboard | [Notebook executado](notebooks/telco_customer_churn.ipynb) · [Como executar o dashboard localmente](#dashboard-local) |
@@ -36,7 +36,7 @@ Em macOS ou Linux com Python 3.14, use `python3.14 -m venv .venv` e `.venv/bin/p
 
 ## Reprodução acadêmica e apresentação offline
 
-O ZIP traz o bundle estático da apresentação. Rode `py presentation/scripts/serve_build.py` na raiz e abra [o deck local](http://127.0.0.1:4173/s/telco-churn). Para reconstruir com Node.js 22 ou posterior, entre em `presentation/` e execute `npm ci` e `npm run build`. Os detalhes incluem validação visual e reexportação do PDF. [Apresentação](presentation/README.md)
+O ZIP de entrega do grupo inclui o bundle compilado da apresentação. Em um clone do GitHub, gere o bundle com Node.js 22 ou posterior executando `npm ci` e `npm run build` em `presentation/`. Depois, rode `py presentation/scripts/serve_build.py` na raiz do projeto. [Deck local](http://127.0.0.1:4173/s/telco-churn) · [Guia do OpenSlide](presentation/README.md)
 
 Gere os PDFs acadêmicos com `python reports/build_pdfs.py` usando o mesmo ambiente Python. O gerador lê as fontes Markdown e os gráficos, tabelas e tempos já exportados.
 
@@ -80,4 +80,4 @@ O pacote inclui os dados e modelos necessários para uso local e offline após i
 
 ## Publicação da apresentação
 
-A Vercel usa a pasta `presentation` na branch `main`. A instalação usa `npm ci` e o build nativo do OpenSlide gera `dist` com `npm run build`. [Configuração do projeto](presentation/vercel.json) · [Instruções da apresentação](presentation/README.md)
+O projeto `apresentacao-ml2` na Vercel acompanha a branch `main` do GitHub e usa a pasta `presentation`. A instalação usa `npm ci` e o build nativo do OpenSlide gera `dist` com `npm run build`. A raiz do site redireciona para o deck. [Abrir a apresentação](https://apresentacao-ml2.vercel.app/) · [Configuração do projeto](presentation/vercel.json)

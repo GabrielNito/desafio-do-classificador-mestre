@@ -36,4 +36,4 @@ A fonte fica em `slides/telco-churn/`. Evidências numéricas são sincronizadas
 
 ## Vercel
 
-O arquivo [vercel.json](vercel.json) usa `npm ci`, `npm run build`, saída `dist` e regras para navegação profunda. Na importação do GitHub, configure **Root Directory** como `presentation` e **Framework Preset** como **Other**. A rota inicial do deck é `/s/telco-churn`. A publicação é independente do Streamlit.
+O projeto `apresentacao-ml2` acompanha a branch `main` com preset Vite e **Root Directory** em `presentation`. O arquivo [vercel.json](vercel.json) usa `npm ci`, `npm run build` e saída `dist`. A raiz redireciona para o deck e as rotas de apresentação e das notas funcionam com acesso direto. [Apresentação online](https://apresentacao-ml2.vercel.app/s/telco-churn)

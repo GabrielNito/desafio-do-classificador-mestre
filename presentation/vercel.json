@@ -2,8 +2,11 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/", "destination": "/s/telco-churn", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/s/:path*", "destination": "/" },
-    { "source": "/themes/:path*", "destination": "/" }
+    { "source": "/s/:path*", "destination": "/index.html" },
+    { "source": "/themes/:path*", "destination": "/index.html" }
   ]
 }
