@@ -6,6 +6,8 @@
     { "source": "/", "destination": "/s/telco-churn", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/__comments", "destination": "/openslide-readonly/comments.json" },
+    { "source": "/__design", "destination": "/openslide-readonly/design.json" },
     { "source": "/s/:path*", "destination": "/index.html" },
     { "source": "/themes/:path*", "destination": "/index.html" }
   ]

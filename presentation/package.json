@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "open-slide dev",
     "build": "open-slide build",
+    "postbuild": "node scripts/publish-read-metadata.mjs",
     "preview": "open-slide preview",
     "check": "tsc --noEmit"
   },

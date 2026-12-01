@@ -37,3 +37,5 @@ A fonte fica em `slides/telco-churn/`. Evidências numéricas são sincronizadas
 ## Vercel
 
 O projeto `apresentacao-ml2` acompanha a branch `main` com preset Vite e **Root Directory** em `presentation`. O arquivo [vercel.json](vercel.json) usa `npm ci`, `npm run build` e saída `dist`. A raiz redireciona para o deck e as rotas de apresentação e das notas funcionam com acesso direto. [Apresentação online](https://apresentacao-ml2.vercel.app/s/telco-churn)
+
+O build nativo do OpenSlide gera o deck e seus assets. Depois desse build, o script `publish-read-metadata.mjs` grava duas respostas JSON de leitura para as consultas a comentários e metadados de edição do visualizador. Essas respostas usam arquivos estáticos.
