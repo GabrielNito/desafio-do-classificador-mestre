@@ -24,19 +24,54 @@ A divisão estratificada usa 70/30 e semente 42. A EDA analítica usa o treino. 
 
 ## Dashboard local
 
-As versões da etapa científica constam de [requirements.txt](requirements.txt). Para usar o dashboard, reconstruir os PDFs e executar os testes, instale [requirements-entrega.txt](requirements-entrega.txt) com Python 3.14.5. Execute estes comandos na raiz do projeto.
+Use **Python 3.12, 3.13 ou 3.14 de 64 bits**. Na primeira instalação, tenha acesso ao PyPI para baixar as dependências. O dashboard usa um arquivo de instalação próprio, com as mesmas versões científicas dos pipelines incluídos. [Downloads do Python](https://www.python.org/downloads/) · [Dependências do dashboard](requirements-dashboard.txt)
 
-~~~powershell
-py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-entrega.txt
-.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+Para obter o projeto, clone e entre na pasta. Se baixou o ZIP do GitHub, extraia tudo e abra um terminal na pasta que contém `README.md`, `dashboard/` e `artifacts/`.
+
+~~~sh
+git clone https://github.com/GabrielNito/desafio-do-classificador-mestre.git
+cd desafio-do-classificador-mestre
 ~~~
 
-Abra o endereço local informado no terminal, normalmente [localhost:8501](http://localhost:8501). O dashboard abre em **Modo apresentação**, com navegação por **O problema**, **A investigação**, **Os modelos**, **A aplicação** e **A decisão**. Desative o modo para abrir os filtros e detalhes da análise. A instalação das dependências precisa de acesso aos pacotes. Depois de instaladas, a navegação e as predições usam os artefatos locais, sem treinamento. [Guia do dashboard](dashboard/README.md) · [Roteiro da demonstração](docs/roteiro-apresentacao.md#demonstração-em-dois-minutos)
+### Windows (PowerShell)
 
-Em macOS ou Linux com Python 3.14, use `python3.14 -m venv .venv` e `.venv/bin/python` no lugar do executável do Windows. Para abrir o notebook, use `python -m jupyterlab` com o ambiente preparado.
+Use `py -0p` para listar os Pythons instalados. Se você tem o 3.12 ou 3.13, troque `-3.14` nos dois primeiros comandos pela sua versão. Se o comando `py` estiver ausente e `python --version` mostrar uma das versões suportadas, use `python -m venv .venv` para criar o ambiente.
+
+~~~powershell
+py -3.14 --version
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dashboard.txt
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py --server.address 127.0.0.1
+~~~
+
+### macOS e Linux
+
+Use `python3.12` ou `python3.13` nos dois primeiros comandos se essa for a sua versão. Em distribuições que empacotam `venv` separadamente, instale também o pacote `venv` da mesma versão do Python.
+
+~~~sh
+python3.14 --version
+python3.14 -m venv .venv
+./.venv/bin/python -m pip install -r requirements-dashboard.txt
+./.venv/bin/python -m streamlit run dashboard/app.py --server.address 127.0.0.1
+~~~
+
+Com o terminal aberto, acesse [127.0.0.1:8501](http://127.0.0.1:8501) ou o endereço informado pelo Streamlit. Em **A aplicação**, selecione **Random Forest** e alterne os dois perfis. Os resultados esperados são `0,9307` e `0,0207`. Depois da instalação, as cinco páginas e as predições funcionam offline com os arquivos do projeto. [Guia do dashboard](dashboard/README.md) · [Roteiro da demonstração](docs/roteiro-apresentacao.md#demonstração-em-dois-minutos)
+
+### Se o dashboard não abrir
+
+| Mensagem ou sintoma | Como resolver |
+| --- | --- |
+| O Python pedido não foi encontrado | Use o comando correspondente à versão instalada. Após instalar o Python, abra um terminal novo. Se `.venv` já existia com outro Python, renomeie essa pasta e crie um novo ambiente. |
+| `Could not open requirements file` ou `File does not exist: dashboard/app.py` | Abra o terminal na pasta extraída ou clonada que contém `requirements-dashboard.txt` e `dashboard/`. Em um clone antigo, execute `git pull --ff-only` na branch `main`. |
+| `No matching distribution found` | Confira a versão do **Python da `.venv`** com `--version`, a arquitetura de 64 bits e o acesso ao PyPI. |
+| `No module named streamlit` | Rode o comando de instalação e confira se ele terminou com sucesso. Use o mesmo executável da `.venv` para instalar e iniciar. |
+| A porta já está ocupada | Acrescente `--server.port 8502` ao comando de inicialização e abra [127.0.0.1:8502](http://127.0.0.1:8502). |
+
+Se o erro persistir, envie o comando que falhou, a mensagem completa e a saída de `--version` no Python usado.
 
 ## Reprodução acadêmica e apresentação offline
+
+O ambiente de reprodução usa Python 3.14.5. Para executar o notebook, reconstruir os PDFs e rodar os testes, instale `requirements-entrega.txt` com o Python da `.venv`. Depois, use `python -m jupyterlab` com esse ambiente para abrir o notebook. [Dependências da entrega completa](requirements-entrega.txt)
 
 O ZIP de entrega do grupo inclui o bundle compilado da apresentação. Em um clone do GitHub, gere o bundle com Node.js 22 ou posterior executando `npm ci` e `npm run build` em `presentation/`. Depois, rode `py presentation/scripts/serve_build.py` na raiz do projeto. [Deck local](http://127.0.0.1:4173/s/telco-churn) · [Guia do OpenSlide](presentation/README.md)
 
@@ -74,6 +109,8 @@ desafio-do-classificador-mestre/
 ├── presentation/           # OpenSlide, PDF, validator e configuração da Vercel
 ├── reports/                # relatório final, Markdown e gerador de PDFs
 ├── requirements.txt
+├── requirements-dashboard.txt
+├── requirements-entrega.txt
 ├── .gitattributes
 └── .gitignore
 ~~~

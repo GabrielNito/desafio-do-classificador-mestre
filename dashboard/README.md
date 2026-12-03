@@ -1,12 +1,8 @@
 # Dashboard da P2
 
-Execute na raiz do projeto com o ambiente Python 3.14.5 e as versões do arquivo [requirements-entrega.txt](../requirements-entrega.txt).
+Siga a instalação na raiz do projeto, com Python 3.12, 3.13 ou 3.14 e `requirements-dashboard.txt`. O README tem os comandos completos para Windows, macOS e Linux. [Como instalar e iniciar](../README.md#dashboard-local)
 
-~~~powershell
-.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
-~~~
-
-O servidor informa o endereço local, normalmente [localhost:8501](http://localhost:8501). Depois de instalar as dependências, os cinco painéis funcionam offline com os CSV, JSON e pipelines joblib incluídos no projeto. A navegação usa os dados já exportados e executa apenas inferência quando solicitada pelo simulador.
+O servidor informa o endereço local, normalmente [127.0.0.1:8501](http://127.0.0.1:8501). Depois de instalar as dependências, os cinco painéis funcionam offline com os CSV, JSON e pipelines joblib incluídos no projeto. A navegação usa os dados já exportados e o simulador executa inferência nos pipelines carregados.
 
 ## Durante a apresentação
 
