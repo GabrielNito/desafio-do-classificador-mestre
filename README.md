@@ -32,7 +32,9 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ~~~
 
-Em macOS ou Linux com Python 3.14, use `python3.14 -m venv .venv` e `.venv/bin/python` no lugar do executável do Windows. O dashboard lê os artefatos fornecidos e executa as predições localmente. Para abrir o notebook, use `python -m jupyterlab` com o ambiente preparado.
+Abra o endereço local informado no terminal, normalmente [localhost:8501](http://localhost:8501). O dashboard abre em **Modo apresentação**, com navegação por **O problema**, **A investigação**, **Os modelos**, **A aplicação** e **A decisão**. Desative o modo para abrir os filtros e detalhes da análise. A instalação das dependências precisa de acesso aos pacotes. Depois de instaladas, a navegação e as predições usam os artefatos locais, sem treinamento. [Guia do dashboard](dashboard/README.md) · [Roteiro da demonstração](docs/roteiro-apresentacao.md#demonstração-em-dois-minutos)
+
+Em macOS ou Linux com Python 3.14, use `python3.14 -m venv .venv` e `.venv/bin/python` no lugar do executável do Windows. Para abrir o notebook, use `python -m jupyterlab` com o ambiente preparado.
 
 ## Reprodução acadêmica e apresentação offline
 

@@ -1,0 +1,104 @@
+:root {
+  --p2-ink: #142b2a;
+  --p2-muted: #425b58;
+  --p2-line: #cbd8cd;
+  --p2-stay: #176354;
+  --p2-churn: #a73826;
+  --p2-fp: #855413;
+}
+
+[data-testid="stAppViewContainer"], [data-testid="stMarkdownContainer"] p,
+[data-testid="stHeading"] :is(h1, h2, h3), input, button {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 100rem;
+  padding: 1.6rem clamp(1.25rem, 4vw, 4.4rem) 3rem;
+}
+
+[data-testid="stApp"]:has(.st-key-presentation) [data-testid="stToolbar"] { display: none; }
+[data-testid="stHeader"] { background: transparent; pointer-events: none; }
+[data-testid="stToolbar"] { pointer-events: auto; }
+
+.st-key-dashboard_nav {
+  padding: 0.7rem 0;
+  border-bottom: 2px solid var(--p2-line);
+}
+
+.p2-brand {
+  margin: 0;
+  color: var(--p2-ink);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.p2-brand span {
+  margin-left: 0.6rem;
+  color: var(--p2-muted);
+  font-size: 0.84em;
+  font-weight: 400;
+}
+
+.st-key-dashboard_nav [role="radiogroup"] { column-gap: clamp(0.4rem, 2vw, 1.8rem); }
+.st-key-dashboard_nav [role="radiogroup"] label { gap: 0.4rem; min-height: 2rem; }
+.st-key-dashboard_nav label p { font-size: 1.05rem; }
+.st-key-dashboard_nav label:has(input:checked) p { color: var(--p2-stay); font-weight: 700; }
+.st-key-presentation { margin-top: 0.3rem; }
+
+[data-testid="stHeading"] h1 { letter-spacing: -0.045em; line-height: 1.02; }
+.st-key-presentation [data-testid="stHeading"] h1 { font-size: clamp(2.5rem, 3.7vw, 4rem); }
+.st-key-presentation [data-testid="stHeading"] h2 { font-size: 1.7rem; letter-spacing: -0.025em; }
+.st-key-presentation [data-testid="stMarkdownContainer"] p { font-size: 1.18rem; line-height: 1.35; }
+.st-key-presentation [data-testid="stCaptionContainer"] { opacity: 1; }
+.st-key-presentation [data-testid="stCaptionContainer"] p { font-size: 1rem; color: var(--p2-muted); }
+.st-key-presentation [data-testid="stWidgetLabel"] p { font-size: 1.05rem; font-weight: 700; }
+.st-key-presentation [data-baseweb="select"] > div { font-size: 1.05rem; }
+
+[data-testid="stMetric"] {
+  min-width: 0;
+  border-top: 2px solid var(--p2-line);
+  padding-top: 0.68rem;
+}
+
+[data-testid="stMetricValue"] { color: var(--p2-stay); font-variant-numeric: tabular-nums; }
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] > div { white-space: normal; overflow: visible; }
+.st-key-presentation [data-testid="stMetricValue"] {
+  font-size: clamp(1.65rem, 2.5vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+.st-key-presentation [data-testid="stMetricValue"] p { font-size: inherit; line-height: inherit; }
+
+.st-key-risk_alert [data-testid="stMetric"] { border-color: var(--p2-churn); }
+.st-key-risk_alert [data-testid="stMetricValue"] { color: var(--p2-churn); }
+.st-key-risk_stay [data-testid="stMetric"] { border-color: var(--p2-stay); }
+
+.st-key-presentation [data-testid="stTable"] td,
+.st-key-presentation [data-testid="stTable"] th { font-size: 1.06rem; padding: 0.55rem 0.78rem; }
+[data-testid="stTable"] table { font-variant-numeric: tabular-nums; }
+
+.p2-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  color: var(--p2-ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.p2-matrix caption { caption-side: top; text-align: left; font-size: 1.22rem; font-weight: 700; padding: 0 0 0.45rem; }
+.p2-matrix th, .p2-matrix td { text-align: left; padding: 0.32rem 0.5rem; }
+.p2-matrix td b { display: inline-block; margin-right: 0.25em; font-size: 1.28em; }
+.st-key-presentation .p2-matrix { font-size: 1.04rem; }
+.st-key-presentation .p2-matrix caption { font-size: 1.45rem; }
+.p2-right { background: #dce9df; color: var(--p2-stay); }
+.p2-fp { background: #ece3cd; color: var(--p2-fp); }
+.p2-fn { background: #edddd4; color: var(--p2-churn); }
+
+@media (max-width: 600px) {
+  [data-testid="stMainBlockContainer"] { padding-inline: 1rem; }
+  .p2-matrix th, .p2-matrix td { padding-inline: 0.25rem; }
+  .st-key-presentation .p2-matrix { font-size: 0.86rem; }
+}

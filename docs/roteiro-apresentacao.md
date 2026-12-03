@@ -16,13 +16,15 @@ A apresentação tem 15 slides. Qualquer integrante deve conseguir conduzir os c
 
 ## Demonstração em dois minutos
 
-1. No slide 14, abra **Simulador de risco** no dashboard e mantenha **Random Forest**.
-2. Escolha **Entrada recente em fibra**. Ao classificar, a saída é **classe 1, alerta**, score nativo **0,9307**.
-3. Escolha **Contrato bienal estabelecido**. A saída é **classe 0, permanência**, score nativo **0,0207**.
-4. Se perguntarem sobre custos, volte ao slide 11. No painel **Decisão de negócio**, mude a razão FN/FP de 2 para 5 e compare floresta e logística.
-5. Se o dashboard estiver indisponível, use **Da previsão à tomada de decisão**, no slide 14. As duas saídas no slide vêm dos mesmos pipelines.
+1. Inicie o dashboard local antes da apresentação. No slide 14, passe para **A aplicação** com **Modo apresentação** ativo e **Random Forest** em destaque. [Como iniciar o dashboard](../dashboard/README.md)
+2. Escolha **Entrada recente em fibra** e leia **classe 1, alerta**, probabilidade nativa **0,9307**. Troque para **Contrato bienal estabelecido** e leia **classe 0, permanência**, probabilidade nativa **0,0207**. A saída se atualiza ao alternar o perfil.
+3. Se pedirem uma comparação, use a tabela dos seis classificadores para o mesmo perfil. Leia as classes e indique as colunas separadas para probabilidades nativas e margens da Logística e do SVM.
+4. Para custos, use **A decisão** e mude a razão FN/FP de 2 para 5. A floresta tem menor custo no par a 2, e a logística a 5. Clique em **Usar ponto de equilíbrio** para mostrar o empate em 42/13 (≈ 3,23). Relacione com o slide 11.
+5. Se o dashboard estiver indisponível, use as duas predições do slide 14, **Da previsão à tomada de decisão**. Elas vêm dos mesmos pipelines.
 
 Os perfis são fictícios. Os scores são nativos do modelo e não passaram por calibração operacional. As descrições dos perfis servem de contexto, sem atribuir contribuição individual a cada atributo.
+
+Para perguntas fora da ordem, em **A investigação** escolha contrato ou suporte, aplique um filtro de treino e aponte os denominadores nas barras. Em **Os modelos**, compare o ranking de F1 médio da CV com acurácia ou recall e abra **Matrizes e generalização** para mostrar os erros e o F1 por etapa.
 
 ## Fechamento e ensaio
 
